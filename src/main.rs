@@ -1,5 +1,6 @@
 use dotenvy;
 use std::{env, net::TcpListener};
+use tiny_http::{Server};
 
 
 const ADDRESS: &str = "127.0.0.1";
@@ -26,7 +27,9 @@ fn main() {
                                     format!("{}:{}", ADDRESS, port)
                                 ).expect("Failed to bind to TCP listener");
                             } else {
-                                println!("");
+                                let http_listener = Server::http(
+                                    format!("{}:{}", ADDRESS, port)
+                                ).expect("Failed to start HTTP server");
                             }
                         },
                         Err(_) => panic!("Missing env variable PORT"),
